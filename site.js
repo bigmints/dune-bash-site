@@ -1,8 +1,36 @@
 const scenes = document.querySelectorAll('[data-mode]');
 const shots = document.querySelectorAll('.shot');
+const driveby = document.querySelector('.driveby');
+const playScene = document.querySelector('.scene-play');
+let lighting = 'day';
+
+function stopScene() {
+  driveby.pause();
+  driveby.hidden = true;
+  playScene.textContent = '▶ Play scene';
+  playScene.setAttribute('aria-pressed', 'false');
+}
+
+playScene.addEventListener('click', () => {
+  if (!driveby.hidden) {
+    stopScene();
+    return;
+  }
+  const source = 'assets/' + lighting + '-run.mp4';
+  if (driveby.getAttribute('src') !== source) driveby.src = source;
+  driveby.hidden = false;
+  playScene.textContent = 'Ⅱ Pause scene';
+  playScene.setAttribute('aria-pressed', 'true');
+  driveby.play().catch(error => {
+    if (error.name !== 'AbortError') stopScene();
+  });
+});
 for (const button of scenes) {
   button.addEventListener('click', () => {
-    const night = button.dataset.mode === 'night';
+    if (lighting === button.dataset.mode) return;
+    stopScene();
+    lighting = button.dataset.mode;
+    const night = lighting === 'night';
     shots[0].hidden = night;
     shots[1].hidden = !night;
     for (const item of scenes) item.setAttribute('aria-pressed', String(item === button));
@@ -38,6 +66,7 @@ for (const link of document.querySelectorAll('[data-film]')) {
   link.addEventListener('click', event => {
     if (!player.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    stopScene();
     player.showModal();
     video.play().catch(() => {});
   });
