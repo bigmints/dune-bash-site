@@ -123,7 +123,7 @@ h1 { font-size: clamp(66px, min(7.4vw, 11svh), 132px); line-height: .94; letter-
 .trail-arrows { display: flex; gap: 5px; }
 .trail-arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #a6b0a3; background: transparent; color: white; }
 .trail-arrows button:hover { background: #424d43; }
-.release { background: linear-gradient(90deg,#101714e3,#17201d80 50%,#171b1940), url(assets/night.webp) 63% 51% / cover; color: #fffef8; padding: clamp(54px, 9vw, 150px) var(--gutter); }
+.release { position: relative; background: linear-gradient(90deg,#111914aa,transparent 72%), url(assets/art/ridge-rs.webp) center 58% / cover; color: #fffef8; padding: clamp(54px, 9vw, 150px) var(--gutter); }
 .app-mark { display: flex; align-items: center; gap: 10px; }
 .app-mark img { border-radius: 13px; }
 .app-mark .eyeline span { color: #d7bc8b; }
@@ -191,4 +191,14 @@ dialog video { display: block; width: 100%; max-height: 75svh; }
   .spec-art { inset: 21% 0 25%; }
   .spec-foot a { white-space: nowrap; padding-inline:6px; }
   .specimen { padding:12px; }
+}
+
+.art-credit { position: absolute; color: #fffdf5; font-size: .64rem; line-height: 1.25; text-shadow: 0 1px 4px #19150f; }
+.trailer-card .art-credit { left: 8%; bottom: 10%; }
+.release .art-credit { right: var(--edge); bottom: 16px; }
+@media (max-width: 740px) {
+  .release { background-position: 72% center; background-image: linear-gradient(90deg,#111914d9,#11191438 76%), url(assets/art/ridge-rs.webp); }
+}
+@media (max-width: 480px) {
+  .trailer-card .art-credit { max-width: 54%; font-size: .55rem; }
 }
