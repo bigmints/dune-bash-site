@@ -177,6 +177,6 @@ const entrances = new IntersectionObserver(entries => {
     ], { duration: 520, easing: 'cubic-bezier(.2,.7,.3,1)' });
   }
 }, { threshold: .15 });
-for (const section of document.querySelectorAll('.ride-intro,.arcade,.trail-head,.release-text')) {
+for (const section of document.querySelectorAll('.trail-head,.release-text')) {
   entrances.observe(section);
 }
