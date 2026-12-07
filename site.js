@@ -76,3 +76,18 @@ player.addEventListener('click', event => {
   if (event.target === player) player.close();
 });
 player.addEventListener('close', () => video.pause());
+
+const copyLink = document.querySelector('.copy-link');
+if (navigator.clipboard?.writeText) {
+  copyLink.hidden = false;
+  copyLink.addEventListener('click', async () => {
+    const link = new URL('#get-the-app', document.querySelector('link[rel="canonical"]').href);
+    const status = document.querySelector('.copy-status');
+    try {
+      await navigator.clipboard.writeText(link.href);
+      status.textContent = 'Game link copied.';
+    } catch {
+      status.textContent = link.href;
+    }
+  });
+}
