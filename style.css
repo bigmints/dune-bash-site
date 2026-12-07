@@ -47,7 +47,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 1px 1px, rgb(13 16 17 / 34%) 0.65px, transparent 1px) 0 0 / 4px 4px;
+  background: radial-gradient(circle at 1.5px 1.5px, rgb(13 16 17 / 34%) 0.4px, transparent 0.7px) 0 0 / 3px 3px;
 }
 .hero-layout { display: flex; justify-content: space-between; align-items: flex-start; gap: 38px; padding: clamp(108px, 15.8svh, 185px) var(--edge) 22px var(--gutter); }
 h1, h2, h3 { font-weight: 400; }
