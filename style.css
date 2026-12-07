@@ -187,7 +187,7 @@ dialog video { display: block; width: 100%; max-height: 75svh; }
   .spec-kicker { display:none; }
   .specimen h2 { margin:0; font-size: 19px; line-height:1; }
   .specimen h2 br { display:none; }
-  .specimen h2 span + span::before { content:' '; }
+  .specimen h2 br + span::before { content:' '; }
   .spec-art { inset: 21% 0 25%; }
   .spec-foot a { white-space: nowrap; padding-inline:6px; }
   .specimen { padding:12px; }
