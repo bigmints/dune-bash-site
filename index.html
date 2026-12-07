@@ -4,38 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171815">
-<title>Dune Bash — Kick up dust.</title>
+<title>Dune Bash — Break formation.</title>
 <meta name="description" content="A desert driving game from Wobbly Works. Chase the convoy across six UAE-inspired trails, from Maliha to Liwa. Watch the gameplay film.">
 <link rel="canonical" href="https://dunebash.wobblyworks.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="Dune Bash — Kick up dust."><meta property="og:description" content="Six trails. A convoy up ahead. Pick your line across the UAE dunes."><meta property="og:url" content="https://dunebash.wobblyworks.com/"><meta property="og:image" content="https://dunebash.wobblyworks.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon.png"><link rel="preload" href="assets/rally.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><script src="site.js" defer></script>
+<meta property="og:type" content="website"><meta property="og:title" content="Dune Bash — Break formation."><meta property="og:description" content="Six trails. A convoy up ahead. Pick your line across the UAE dunes."><meta property="og:url" content="https://dunebash.wobblyworks.com/"><meta property="og:image" content="https://dunebash.wobblyworks.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png"><link rel="preload" href="assets/rally.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=ridge2"><script src="site.js?v=ridge2" defer></script>
+<script src="sand-run.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="#top" aria-label="Dune Bash home"><img class="logo" src="assets/logo.webp" alt="Dune Bash" width="490" height="91"></a><nav aria-label="Main"><a href="#trails">The trails</a><a class="nav-app" href="#get-the-app">Get the app <span aria-hidden="true">↓</span></a></nav></header>
+<header class="mast"><a href="#top" aria-label="Dune Bash home"><img src="assets/logo.webp" width="490" height="91" alt="Dune Bash"></a>
+<nav aria-label="Main"><a class="nav-section" href="#drive">Drive</a><a class="nav-section" href="#trails">Trails</a><a class="nav-app" href="#get-the-app">Get the app <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main">
-<section class="hero" id="top" aria-labelledby="hero-title">
-<div class="scene"><img class="shot sun" src="assets/day.webp" alt="A 4×4 kicks up a cloud of sand on a steep dune" fetchpriority="high"><img class="shot moon" src="assets/night.webp" alt="Convoy headlights sweep across the dunes beneath a starry sky" hidden><video class="driveby" playsinline muted loop preload="none" aria-hidden="true" hidden></video></div>
-<div class="hero-copy"><p class="eyebrow"><i aria-hidden="true"></i> A Wobbly Works game</p><h1 id="hero-title">Kick up<br><em>dust<span>.</span></em></h1><p class="intro">Six trails across the UAE dunes. A convoy up ahead. Take the wheel and pick your line.</p><div class="hero-actions">
-  <a class="action get-app" href="#get-the-app">Get the app <span aria-hidden="true">↓</span></a>
-  <a class="film-link" href="assets/gameplay.mp4" data-film><span aria-hidden="true">▶</span> Watch the film</a>
-</div></div>
-<div class="scene-controls"><button class="scene-play" type="button" aria-pressed="false">▶ Play scene</button><div class="modes" role="group" aria-label="Scene lighting"><button type="button" aria-pressed="true" data-mode="day">Day</button><button type="button" aria-pressed="false" data-mode="night">Night</button></div></div>
+<section class="hero" id="top" aria-labelledby="headline">
+<div class="hero-media" aria-hidden="true"><img class="hero-still" src="assets/ridge.webp" width="1600" height="720" alt="" fetchpriority="high"><div class="hero-video" id="film-window"></div></div>
+<div class="hero-shade"></div>
+<div class="hero-body"><p class="kicker"><span class="hashes"></span> A Wobbly Works game</p>
+<h1 id="headline"><span>Break</span><span>formation<i>.</i></span></h1>
+<p class="hero-pitch">There's a convoy on the ridge. Catch it.</p>
+<div class="hero-actions"><a href="#get-the-app" class="btn hot">Get the app <span>↗</span></a><a class="trailer" href="assets/gameplay.mp4" data-film><b aria-hidden="true">▶</b> Watch trailer</a></div></div>
+<div class="film-bar"><div class="film-info"><span class="record-dot"></span><a href="https://youtu.be/uRyqKB-9WV8">Maliha <span>/</span> Uncut gameplay ↗</a></div><div class="film-controls"><span class="timecode" aria-hidden="true">00:00</span><button type="button" id="hero-motion" aria-label="Play background video" title="Play background video" hidden>▶</button><button type="button" id="hero-sound" aria-pressed="false" hidden>Sound off</button></div></div>
 </section>
-<div class="tape" aria-hidden="true"><div>مليحة <b>✦</b> Maliha <b>✦</b> Nahil <b>✦</b> Al Qua <b>✦</b> Badayar <b>✦</b> Sweihan <b>✦</b> Liwa <b>✦</b> ليوا <b>✦</b> Maliha <b>✦</b> Nahil <b>✦</b> Al Qua</div></div>
-<section class="trails" id="trails" aria-labelledby="trails-title"><div class="section-head"><div><p class="eyebrow"><i aria-hidden="true"></i> The trails</p><h2 id="trails-title">Pick your line<span>.</span></h2></div><p>Start in Maliha. Pass the marshal cleanly to work your way towards Liwa.</p></div>
-<div class="guide"><div class="route-list" aria-label="Choose a trail">
-<button type="button" aria-pressed="true" data-trail="0">Maliha</button><button type="button" aria-pressed="false" data-trail="1">Nahil</button><button type="button" aria-pressed="false" data-trail="2">Al Qua</button><button type="button" aria-pressed="false" data-trail="3">Badayar</button><button type="button" aria-pressed="false" data-trail="4">Sweihan</button><button type="button" aria-pressed="false" data-trail="5">Liwa</button></div>
-<div class="route-card"><div class="route-image"><img id="trail-img" src="assets/trail-0.webp" alt="Layered rock rising above the dunes in Maliha" loading="lazy"></div><div class="route-copy" aria-live="polite" aria-atomic="true"><p id="route-ar" lang="ar" dir="rtl">مليحة</p><h3 id="route-name">Maliha</h3><p id="route-tip">Fossil Rock on the horizon. Look for the low gap in the ridge and carry your speed through the bowl.</p></div></div>
-</div></section>
-<section class="film-section" id="film" aria-labelledby="film-title"><img loading="lazy" src="assets/convoy.webp" alt="A pair of 4×4s cross the sand behind the convoy leader"><div><p class="eyebrow"><i aria-hidden="true"></i> Gameplay film · 60 seconds</p><h2 id="film-title">Chase the<br>convoy<span>.</span></h2><a class="action" data-film href="assets/gameplay.mp4"><b aria-hidden="true">▶</b> Play film</a></div></section>
-<section class="release" id="get-the-app" aria-labelledby="release-title" tabindex="-1">
-  <img src="assets/icon.png" width="104" height="104" loading="lazy" alt="">
-  <div><h2 id="release-title">Coming soon<span>.</span></h2>
-  <p>Dune Bash will be free on iPhone at launch. The download link will be right here.</p></div>
-  <button type="button" class="action copy-link" hidden>Copy game link</button>
-  <span class="copy-status" role="status"></span>
+<section class="ride" id="drive" aria-labelledby="run-title">
+<div class="ride-intro"><p class="kicker"><span class="hashes"></span> Play in your browser</p><h2 id="run-title">Ride the<br><em>ridge.</em></h2><p>Three flags. One stretch of sand.<br>Hold the gas to climb. Ease off before the crest to keep your tyres down.</p><a class="next-link" href="#trails">Explore the trails <span>↓</span></a></div>
+<div class="arcade"><div class="arcade-head"><span><i></i> Sand run</span><span id="run-distance">0 / 300 m</span></div>
+<canvas id="sand-run" aria-label="Side view of a 4×4 driving over three dunes">A desert driving scene.</canvas>
+<div class="arcade-foot"><button type="button" id="throttle" class="btn dark">Hold to drive <b aria-hidden="true">→</b></button><span id="run-tip">Hold here or press Space</span></div><span class="sr" id="run-result" role="status"></span></div>
 </section>
+<section class="trails" id="trails" aria-labelledby="trail-title">
+<div class="trail-head"><div><p class="kicker"><span class="hashes"></span> From Maliha to Liwa</p><h2 id="trail-title">Choose your <em>sand.</em></h2></div>
+<div class="switch" role="group" aria-label="Trail lighting"><button type="button" data-light="day" aria-pressed="true">☀ Day</button><button type="button" data-light="night" aria-pressed="false">☾ Night</button></div></div>
+<div class="atlas"><div class="trail-list" role="group" aria-label="Pick a trail">
+<button data-trail="0" aria-pressed="true">Maliha</button><button data-trail="1" aria-pressed="false">Nahil</button><button data-trail="2" aria-pressed="false">Al Qua</button><button data-trail="3" aria-pressed="false">Badayar</button><button data-trail="4" aria-pressed="false">Sweihan</button><button data-trail="5" aria-pressed="false">Liwa</button>
+</div><div class="trail-view" id="trail-view"><img id="trail-img" src="assets/trail-0.webp" alt="Fossil Rock above the dunes of Maliha" loading="lazy"><div class="trail-vignette"></div><div class="trail-content" aria-live="polite" aria-atomic="true"><span id="trail-ar" lang="ar" dir="rtl">مليحة</span><h3 id="trail-name">Maliha</h3><p id="trail-tip">Fossil Rock on the horizon. Aim for the low gap in the ridge and carry your speed through the bowl.</p></div>
+<div class="trail-arrows"><button type="button" id="prev-trail" aria-label="Previous trail">←</button><button type="button" id="next-trail" aria-label="Next trail">→</button></div></div></div>
+</section>
+<section class="release" id="get-the-app" aria-labelledby="release-title" tabindex="-1"><div class="release-text"><p class="kicker"><span class="hashes"></span> Get the app</p><h2 id="release-title">Coming <em>soon.</em></h2><p>Free on iPhone at launch. The download link will be right here.</p><button type="button" class="btn dark copy-link" hidden>Copy game link <span>↗</span></button><span class="copy-status" role="status"></span></div><img loading="lazy" class="release-icon" src="assets/icon.png" alt="Dune Bash app icon" width="180" height="180"></section>
 </main><footer><a href="#top" aria-label="Dune Bash home"><img src="assets/logo.webp" alt="Dune Bash" width="150" height="28"></a><span>© Wobbly Works</span><div><a href="https://wobblyworks.com/">Studio ↗</a><a href="https://www.bigmints.com/dune-bash/support.html">Support</a><a href="https://www.bigmints.com/dune-bash/privacy.html">Privacy</a></div></footer>
-<dialog id="player" aria-labelledby="film-label"><div class="player-bar"><strong id="film-label">Dune Bash / Gameplay film</strong><button id="close-film" aria-label="Close film">Close ×</button></div><video controls playsinline preload="none" poster="assets/convoy.webp" src="assets/gameplay.mp4"></video></dialog>
+<dialog id="player" aria-labelledby="film-label"><div class="player-bar"><strong id="film-label">Dune Bash / Gameplay trailer</strong><button id="close-film" aria-label="Close trailer">Close ×</button></div><video controls playsinline preload="none" poster="assets/convoy.webp" src="assets/gameplay.mp4"></video></dialog>
 </body></html>
