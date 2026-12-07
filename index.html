@@ -4,36 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171815">
-<title>Dune Bash — Break formation.</title>
+<title>Dune Bash — Desert convoy driving</title>
 <meta name="description" content="A desert driving game from Wobbly Works. Chase the convoy across six UAE-inspired trails, from Maliha to Liwa. Watch the gameplay film.">
 <link rel="canonical" href="https://dunebash.wobblyworks.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="Dune Bash — Break formation."><meta property="og:description" content="Six trails. A convoy up ahead. Pick your line across the UAE dunes."><meta property="og:url" content="https://dunebash.wobblyworks.com/"><meta property="og:image" content="https://dunebash.wobblyworks.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon.png"><link rel="preload" href="assets/rally.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=trails3"><script src="site.js?v=trails3" defer></script>
+<meta property="og:type" content="website"><meta property="og:title" content="Dune Bash — Desert convoy driving"><meta property="og:description" content="Six trails. A convoy up ahead. Pick your line across the UAE dunes."><meta property="og:url" content="https://dunebash.wobblyworks.com/"><meta property="og:image" content="https://dunebash.wobblyworks.com/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css?v=edition4"><script src="site.js?v=edition4" defer></script>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><a href="#top" aria-label="Dune Bash home"><img src="assets/logo.webp" width="490" height="91" alt="Dune Bash"></a>
-<nav aria-label="Main"><a class="nav-section" href="#trails">Trails</a><a class="nav-app" href="#get-the-app">Get the app <span aria-hidden="true">↗</span></a></nav></header>
+<header class="mast">
+  <a href="#top" aria-label="Dune Bash home"><img src="assets/logo.webp" width="490" height="91" alt="Dune Bash"></a>
+  <nav aria-label="Main"><a href="#top">Showcase</a><a href="#garage">Garage</a><a href="#trails">Trails</a></nav>
+  <a class="nav-app" href="#get-the-app">Get the app <span aria-hidden="true">↗</span></a>
+</header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="headline">
-<div class="hero-media" aria-hidden="true"><img class="hero-still" src="assets/ridge.webp" width="1600" height="720" alt="" fetchpriority="high"><div class="hero-video" id="film-window"></div></div>
-<div class="hero-shade"></div>
-<div class="hero-body"><p class="kicker"><span class="hashes"></span> A Wobbly Works game</p>
-<h1 id="headline"><span>Break</span><span>formation<i>.</i></span></h1>
-<p class="hero-pitch">There's a convoy on the ridge. Catch it.</p>
-<div class="hero-actions"><a href="#get-the-app" class="btn hot">Get the app <span>↗</span></a><a class="trailer" href="assets/gameplay.mp4" data-film><b aria-hidden="true">▶</b> Watch trailer</a></div></div>
-<div class="film-bar"><div class="film-info"><span class="record-dot"></span><a href="https://youtu.be/uRyqKB-9WV8">Maliha <span>/</span> Uncut gameplay ↗</a></div><div class="film-controls"><span class="timecode" aria-hidden="true">00:00</span><button type="button" id="hero-motion" aria-label="Play background video" title="Play background video" hidden>▶</button><button type="button" id="hero-sound" aria-pressed="false" hidden>Sound off</button></div></div>
+  <div class="hero-media" aria-hidden="true"><img class="hero-still" src="assets/ridge.webp" alt="" fetchpriority="high"><div class="hero-video" id="film-window"></div></div>
+  <div class="hero-shade"></div>
+  <div class="hero-layout"><div class="hero-copy">
+    <h1 id="headline">Find your line<br>across the<br>dunes.</h1>
+    <a href="#get-the-app" class="btn light">Get the app <span aria-hidden="true">↗</span></a>
+  </div><aside class="specimen" aria-label="Featured vehicle"><p class="spec-kicker">In the garage</p><h2 id="spec-name"><span>Atlas</span><br><span>Raid</span></h2>
+    <div class="spec-art" aria-hidden="true"><img id="spec-img" data-model="atlas" src="assets/showroom/atlas-04.webp" width="1080" height="608" alt=""></div>
+    <div class="spec-foot"><a href="#garage" id="spec-link"><i></i> View rig</a><button type="button" id="feature-next" aria-label="Show next featured vehicle">→</button></div>
+  </aside></div>
+  <div class="hero-bottom"><a class="trailer-card" data-film href="assets/gameplay.mp4"><img src="assets/convoy.webp" width="330" height="186" alt=""><span class="trailer-title">Watch the<br>trailer</span><span class="trailer-play"><b aria-hidden="true">▶</b> 1 min</span></a>
+  <div class="film-bar"><a class="film-name" href="https://youtu.be/uRyqKB-9WV8">Maliha <span lang="ar" dir="rtl">مليحة</span> ↗</a><div class="film-row"><button type="button" id="hero-motion" aria-label="Play background video" title="Play background video" hidden>▶</button><label class="movie-seek"><span class="sr">Seek through the Maliha film</span><input type="range" id="film-seek" min="0" max="600" step="1" value="0" disabled></label><span class="timecode">00:00</span><button id="hero-sound" type="button" aria-pressed="false" hidden>Sound off</button></div></div></div>
 </section>
+<section class="garage" id="garage" aria-labelledby="garage-title">
+  <div class="section-intro"><p class="eyeline"><i></i> The garage</p><h2 id="garage-title">Pick your rig<span>.</span></h2></div>
+  <div class="workbench">
+    <div class="rig-display"><img id="rig-img" src="assets/showroom/atlas-04.webp" alt="Atlas Raid in the Dune Bash showroom" width="1080" height="608" loading="lazy" draggable="false">
+      <div class="rig-control"><label for="rig-angle">Drag to look around</label><span aria-hidden="true">←</span><input id="rig-angle" type="range" min="0" max="14" value="4" aria-label="Showroom camera angle"><span aria-hidden="true">→</span></div>
+    </div>
+    <div class="rig-panel"><div class="rig-details" aria-live="polite" aria-atomic="true"><p class="eyeline">Inside the showroom</p><h3 id="rig-name">Atlas Raid</h3><p id="rig-description">High-torque expedition 4×4</p><dl><div><dt>Engine</dt><dd id="rig-engine">8 cylinders</dd></div><div><dt>Unlock</dt><dd id="rig-price">3,200 convoy points</dd></div></dl></div>
+      <div class="rig-lineup" role="group" aria-label="Choose a showroom vehicle">
+        <button data-rig="atlas" aria-pressed="true"><img src="assets/showroom/atlas-04.webp" alt="" loading="lazy">Atlas Raid <span>↗</span></button>
+        <button data-rig="sirocco" aria-pressed="false"><img src="assets/showroom/sirocco-04.webp" alt="" loading="lazy">Sirocco GT <span>↗</span></button>
+        <button data-rig="ridge" aria-pressed="false"><img src="assets/showroom/ridge-04.webp" alt="" loading="lazy">Ridge RS <span>↗</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="trails" id="trails" aria-labelledby="trail-title">
-<div class="trail-head"><div><p class="kicker"><span class="hashes"></span> From Maliha to Liwa</p><h2 id="trail-title">Choose your <em>sand.</em></h2></div>
-<div class="switch" role="group" aria-label="Trail lighting"><button type="button" data-light="day" aria-pressed="true">☀ Day</button><button type="button" data-light="night" aria-pressed="false">☾ Night</button></div></div>
-<div class="atlas"><div class="trail-list" role="group" aria-label="Pick a trail">
-<button data-trail="0" aria-pressed="true">Maliha</button><button data-trail="1" aria-pressed="false">Nahil</button><button data-trail="2" aria-pressed="false">Al Qua</button><button data-trail="3" aria-pressed="false">Badayar</button><button data-trail="4" aria-pressed="false">Sweihan</button><button data-trail="5" aria-pressed="false">Liwa</button>
-</div><div class="trail-view" id="trail-view"><img id="trail-img" src="assets/trail-0.webp" alt="Fossil Rock above the dunes of Maliha" loading="lazy"><div class="trail-vignette"></div><div class="trail-content" aria-live="polite" aria-atomic="true"><span id="trail-ar" lang="ar" dir="rtl">مليحة</span><h3 id="trail-name">Maliha</h3><p id="trail-tip">Fossil Rock on the horizon. Aim for the low gap in the ridge and carry your speed through the bowl.</p></div>
-<div class="trail-arrows"><button type="button" id="prev-trail" aria-label="Previous trail">←</button><button type="button" id="next-trail" aria-label="Next trail">→</button></div></div></div>
+  <div class="trail-head"><div><p class="eyeline"><i></i> The trails</p><h2 id="trail-title">Maliha to Liwa<span>.</span></h2></div><p>Drag across the sand to see each trail after dark.</p></div>
+  <div class="trail-list" role="group" aria-label="Pick a trail">
+    <button data-trail="0" aria-pressed="true">Maliha</button><button data-trail="1" aria-pressed="false">Nahil</button><button data-trail="2" aria-pressed="false">Al Qua</button><button data-trail="3" aria-pressed="false">Badayar</button><button data-trail="4" aria-pressed="false">Sweihan</button><button data-trail="5" aria-pressed="false">Liwa</button>
+  </div>
+  <div class="atlas"><div class="map-photo" id="compare"><img id="trail-img" src="assets/trail-0.webp" alt="Maliha in daylight" width="760" height="1520" loading="lazy"><img id="trail-night" class="night-photo" src="assets/night-0.webp" alt="Maliha at night" width="640" height="1280" loading="lazy"><span class="day-tag" aria-hidden="true">Day</span><span class="night-tag" aria-hidden="true">Night</span><div class="divider" aria-hidden="true"><b>↔</b></div><input id="light-mix" type="range" min="0" max="100" value="62" aria-label="Daylight percentage in trail comparison" aria-valuetext="62 percent daylight"></div>
+  <div class="trail-caption"><div aria-live="polite" aria-atomic="true"><span id="trail-ar" lang="ar" dir="rtl">مليحة</span><h3 id="trail-name">Maliha</h3><p id="trail-tip">Fossil Rock on the horizon. Aim for the low gap in the ridge and carry your speed through the bowl.</p></div>
+  <div class="trail-arrows"><button id="prev-trail" aria-label="Previous trail">←</button><button id="next-trail" aria-label="Next trail">→</button></div></div></div>
 </section>
-<section class="release" id="get-the-app" aria-labelledby="release-title" tabindex="-1"><div class="release-text"><p class="kicker"><span class="hashes"></span> Get the app</p><h2 id="release-title">Coming <em>soon.</em></h2><p>Free on iPhone at launch. The download link will be right here.</p><button type="button" class="btn dark copy-link" hidden>Copy game link <span>↗</span></button><span class="copy-status" role="status"></span></div><img loading="lazy" class="release-icon" src="assets/icon.png" alt="Dune Bash app icon" width="180" height="180"></section>
+<section class="release" id="get-the-app" aria-labelledby="release-title" tabindex="-1"><div class="release-text"><div class="app-mark"><img src="assets/icon.png" alt="" width="50" height="50"><p class="eyeline">Dune Bash <span>/</span> iPhone</p></div><h2 id="release-title">Coming <em>soon.</em></h2><p>Free on iPhone at launch. Find the download here.</p><button type="button" class="btn hot copy-link" hidden>Copy game link <span aria-hidden="true">↗</span></button><span class="copy-status" role="status"></span></div></section>
 </main><footer><a href="#top" aria-label="Dune Bash home"><img src="assets/logo.webp" alt="Dune Bash" width="150" height="28"></a><span>© Wobbly Works</span><div><a href="https://wobblyworks.com/">Studio ↗</a><a href="https://www.bigmints.com/dune-bash/support.html">Support</a><a href="https://www.bigmints.com/dune-bash/privacy.html">Privacy</a></div></footer>
-<dialog id="player" aria-labelledby="film-label"><div class="player-bar"><strong id="film-label">Dune Bash / Gameplay trailer</strong><button id="close-film" aria-label="Close trailer">Close ×</button></div><video controls playsinline preload="none" poster="assets/convoy.webp" src="assets/gameplay.mp4"></video></dialog>
-</body></html>
+<dialog id="player" aria-labelledby="film-label"><div class="player-bar"><strong id="film-label">Dune Bash / Gameplay trailer</strong><button id="close-film" aria-label="Close trailer">Close ×</button></div><video controls playsinline preload="none" poster="assets/convoy.webp" src="assets/gameplay.mp4"></video></dialog></body></html>

@@ -4,6 +4,8 @@ const filmWindow = document.querySelector('#film-window');
 const motion = document.querySelector('#hero-motion');
 const sound = document.querySelector('#hero-sound');
 const timecode = document.querySelector('.timecode');
+const seek = document.querySelector('#film-seek');
+let scrubbing = false;
 const dialog = document.querySelector('#player');
 const trailer = dialog.querySelector('video');
 let heroPlayer;
@@ -40,6 +42,7 @@ window.onYouTubeIframeAPIReady = () => {
         ready = true;
         motion.hidden = false;
         sound.hidden = false;
+        seek.disabled = false;
         syncHero();
       },
       onStateChange({ data }) {
@@ -56,6 +59,7 @@ window.onYouTubeIframeAPIReady = () => {
         filmWindow.classList.remove('playing');
         motion.hidden = true;
         sound.hidden = true;
+        seek.disabled = true;
       }
     }
   });
@@ -90,10 +94,25 @@ reduceMotion.addEventListener('change', () => {
     syncHero();
   }
 });
-setInterval(() => {
-  if (!ready || !inView || document.hidden) return;
-  const seconds = Math.floor(heroPlayer.getCurrentTime() || 0);
+function showTime(seconds) {
   timecode.textContent = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
+seek.addEventListener('input', () => {
+  scrubbing = true;
+  showTime(Number(seek.value));
+});
+seek.addEventListener('change', () => {
+  if (ready) heroPlayer.seekTo(Number(seek.value), true);
+  scrubbing = false;
+});
+seek.addEventListener('pointercancel', () => { scrubbing = false; });
+setInterval(() => {
+  if (!ready || !inView || document.hidden || scrubbing) return;
+  const seconds = Math.floor(heroPlayer.getCurrentTime() || 0);
+  const duration = Math.floor(heroPlayer.getDuration() || 0);
+  if (duration) seek.max = duration;
+  seek.value = seconds;
+  showTime(seconds);
 }, 1000);
 
 const trails = [
@@ -105,45 +124,112 @@ const trails = [
   ['Liwa', 'ليوا', 'Past the floodlights, the longest climb is waiting. Build speed at the bottom and save some for the crest.', 'The hill-climb grounds in Liwa']
 ];
 let selected = 0;
-let lighting = 'day';
 let sceneRevision = 0;
 const trailButtons = [...document.querySelectorAll('[data-trail]')];
-const lights = [...document.querySelectorAll('[data-light]')];
-const picture = document.querySelector('#trail-img');
-const trailView = document.querySelector('#trail-view');
+const dayImage = document.querySelector('#trail-img');
+const nightImage = document.querySelector('#trail-night');
+const compare = document.querySelector('#compare');
+const mix = document.querySelector('#light-mix');
 
-async function showTrail(index, light = lighting) {
+mix.addEventListener('input', () => {
+  compare.style.setProperty('--split', mix.value + '%');
+  mix.setAttribute('aria-valuetext', mix.value + ' percent daylight');
+});
+async function showTrail(index) {
   selected = (index + trails.length) % trails.length;
-  lighting = light;
   const revision = ++sceneRevision;
   const [name, arabic, tip, alt] = trails[selected];
-  const path = 'assets/' + (light === 'night' ? 'night' : 'trail') + '-' + selected + '.webp';
-  for (const [i, btn] of trailButtons.entries()) btn.setAttribute('aria-pressed', String(i === selected));
-  for (const btn of lights) btn.setAttribute('aria-pressed', String(btn.dataset.light === light));
+  const sources = ['trail-', 'night-'].map(prefix => 'assets/' + prefix + selected + '.webp');
+  trailButtons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === selected)));
+  await Promise.all(sources.map(src => {
+    const img = new Image();
+    img.src = src;
+    return img.decode().catch(() => {});
+  }));
+  if (revision !== sceneRevision) return;
+  [dayImage.src, nightImage.src] = sources;
+  dayImage.alt = alt + ' in daylight';
+  nightImage.alt = alt + ' at night';
   document.querySelector('#trail-name').textContent = name;
   document.querySelector('#trail-ar').textContent = arabic;
   document.querySelector('#trail-tip').textContent = tip;
-  const preload = new Image();
-  preload.src = path;
-  try { await preload.decode(); } catch { /* Let the image element handle the request. */ }
-  if (sceneRevision !== revision) return;
-  picture.src = path;
-  picture.alt = alt + (light === 'night' ? ' at night' : ' in daylight');
-  if (!reduceMotion.matches) picture.animate([{ opacity: .55, transform: 'scale(1.045)' }, { opacity: 1, transform:'scale(1)' }], { duration: 430, easing: 'ease-out' });
+  if (!reduceMotion.matches) compare.animate([{opacity: .65}, {opacity: 1}], {duration: 260});
 }
-for (const [i, btn] of trailButtons.entries()) btn.addEventListener('click', () => showTrail(i));
-for (const btn of lights) btn.addEventListener('click', () => showTrail(selected, btn.dataset.light));
+trailButtons.forEach((btn, i) => btn.addEventListener('click', () => showTrail(i)));
 document.querySelector('#prev-trail').addEventListener('click', () => showTrail(selected - 1));
 document.querySelector('#next-trail').addEventListener('click', () => showTrail(selected + 1));
-let touchStart;
-trailView.addEventListener('touchstart', event => { touchStart = event.changedTouches[0]; }, { passive:true });
-trailView.addEventListener('touchend', event => {
-  if (!touchStart) return;
-  const dx = event.changedTouches[0].clientX - touchStart.clientX;
-  const dy = event.changedTouches[0].clientY - touchStart.clientY;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.6) showTrail(selected + (dx < 0 ? 1 : -1));
-  touchStart = null;
-}, { passive:true });
+
+const rigs = {
+  atlas: ['Atlas Raid', 'High-torque expedition 4×4', 8, '3,200'],
+  sirocco: ['Sirocco GT', 'Modern sport utility 4×4', 8, '5,200'],
+  ridge: ['Ridge RS', 'Lightweight rally 4×4', 6, '1,600']
+};
+const rigImage = document.querySelector('#rig-img');
+const rigDisplay = document.querySelector('.rig-display');
+const angle = document.querySelector('#rig-angle');
+const rigButtons = [...document.querySelectorAll('[data-rig]')];
+const featureImage = document.querySelector('#spec-img');
+const featureTitle = document.querySelector('#spec-name');
+let currentRig = 'atlas';
+let angleAtStart = 4;
+let dragStart = null;
+const warmed = new Set();
+function frameUrl(model, frame) {
+  return 'assets/showroom/' + model + '-' + String(frame).padStart(2, '0') + '.webp';
+}
+function warmRig() {
+  if (warmed.has(currentRig)) return;
+  warmed.add(currentRig);
+  for (let i = 0; i <= Number(angle.max); i++) {
+    const image = new Image();
+    image.src = frameUrl(currentRig, i);
+  }
+}
+function setAngle(value) {
+  const frame = Math.max(0, Math.min(Number(angle.max), Math.round(value)));
+  angle.value = frame;
+  rigImage.src = frameUrl(currentRig, frame);
+}
+function chooseRig(model) {
+  currentRig = model;
+  const [name, description, cylinders, cost] = rigs[model];
+  rigButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.rig === model)));
+  document.querySelector('#rig-name').textContent = name;
+  document.querySelector('#rig-description').textContent = description;
+  document.querySelector('#rig-engine').textContent = cylinders + ' cylinders';
+  document.querySelector('#rig-price').textContent = cost + ' convoy points';
+  rigImage.alt = name + ' in the Dune Bash showroom';
+  const words = name.split(' ').map(word => {
+    const span = document.createElement('span');
+    span.textContent = word;
+    return span;
+  });
+  featureTitle.replaceChildren(words[0], document.createElement('br'), words[1]);
+  featureImage.dataset.model = model;
+  featureImage.src = frameUrl(model, 4);
+  setAngle(4);
+  if (!reduceMotion.matches) featureImage.animate([{opacity:.35},{opacity:1}],{duration:280});
+}
+rigButtons.forEach(btn => btn.addEventListener('click', () => chooseRig(btn.dataset.rig)));
+document.querySelector('#feature-next').addEventListener('click', () => {
+  const models = Object.keys(rigs);
+  chooseRig(models[(models.indexOf(currentRig) + 1) % models.length]);
+});
+angle.addEventListener('input', () => setAngle(Number(angle.value)));
+rigDisplay.addEventListener('pointerenter', warmRig);
+angle.addEventListener('focus', warmRig);
+rigDisplay.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || event.target.closest('.rig-control')) return;
+  warmRig();
+  dragStart = event.clientX;
+  angleAtStart = Number(angle.value);
+  rigDisplay.setPointerCapture(event.pointerId);
+});
+rigDisplay.addEventListener('pointermove', event => {
+  if (dragStart === null) return;
+  setAngle(angleAtStart + (event.clientX - dragStart) * 22 / rigDisplay.clientWidth);
+});
+rigDisplay.addEventListener('lostpointercapture', () => { dragStart = null; });
 
 document.querySelector('[data-film]').addEventListener('click', event => {
   if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -177,6 +263,6 @@ const entrances = new IntersectionObserver(entries => {
     ], { duration: 520, easing: 'cubic-bezier(.2,.7,.3,1)' });
   }
 }, { threshold: .15 });
-for (const section of document.querySelectorAll('.trail-head,.release-text')) {
+for (const section of document.querySelectorAll('.section-intro,.trail-head,.release-text')) {
   entrances.observe(section);
 }
