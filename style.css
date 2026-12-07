@@ -34,8 +34,21 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .hero-still { object-fit: cover; object-position: center 55%; }
 .hero-video { container-type: size; opacity: 0; transition: opacity .8s; }
 .hero-video.playing { opacity: 1; }
-.hero-video iframe { position: absolute; top: 50%; left: 50%; width: max(117cqw, 253cqh); height: max(65.8cqw, 142.3cqh); transform: translate(-50%, -50%); border: 0; }
-.hero-shade { z-index: -1; background: radial-gradient(ellipse at 96% 9%,#ffdcc537,transparent 61%), linear-gradient(180deg, #0e172865, transparent 34%, transparent 66%, #231b1794), linear-gradient(100deg, #152532a8 0%, #19293640 42%, transparent 73%); }
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.778cqh); height: max(56.25cqw, 100cqh); transform: translate(-50%, -50%); border: 0; }
+.hero-shade {
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(11 19 24 / 54%), rgb(13 19 22 / 14%) 46%, transparent 75%),
+    linear-gradient(180deg, #11191e 0%, rgb(15 22 26 / 83%) 6%, transparent 24%, transparent 65%, rgb(19 15 13 / 86%));
+}
+.hero-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 1px 1px, rgb(13 16 17 / 34%) 0.65px, transparent 1px) 0 0 / 4px 4px;
+}
 .hero-layout { display: flex; justify-content: space-between; align-items: flex-start; gap: 38px; padding: clamp(108px, 15.8svh, 185px) var(--edge) 22px var(--gutter); }
 h1, h2, h3 { font-weight: 400; }
 h1 { font-size: clamp(66px, min(7.4vw, 11svh), 132px); line-height: .94; letter-spacing: -.067em; }

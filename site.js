@@ -8,15 +8,19 @@ const seek = document.querySelector('#film-seek');
 let scrubbing = false;
 const dialog = document.querySelector('#player');
 const trailer = dialog.querySelector('video');
-let heroPlayer;
-let ready = false;
-let inView = true;
+const film = document.querySelector('#hero-film');
+const original = 'assets/maliha/drive.m3u8';
+let inView = false;
 let wantsPlayback = !reduceMotion.matches && !navigator.connection?.saveData;
+let started = false;
+let hls;
+let usingYouTube = false;
+let youtube;
+let youtubeReady = false;
+let resumeAt = 0;
 
-function syncHero() {
-  if (!ready) return;
-  if (wantsPlayback && inView && !document.hidden && !dialog.open) heroPlayer.playVideo();
-  else heroPlayer.pauseVideo();
+function shouldPlay() {
+  return wantsPlayback && inView && !document.hidden && !dialog.open;
 }
 
 function showMotionState(playing) {
@@ -26,60 +30,146 @@ function showMotionState(playing) {
   motion.title = label;
 }
 
-window.onYouTubeIframeAPIReady = () => {
-  const mount = document.createElement('div');
-  filmWindow.append(mount);
-  heroPlayer = new YT.Player(mount, {
-    host: 'https://www.youtube-nocookie.com',
-    videoId: 'uRyqKB-9WV8',
-    playerVars: { controls: 0, playsinline: 1, disablekb: 1, loop: 1, playlist: 'uRyqKB-9WV8', origin: location.origin, rel: 0 },
-    events: {
-      onReady(event) {
-        const iframe = event.target.getIframe();
-        iframe.tabIndex = -1;
-        iframe.title = 'Dune Bash — 10 minutes of uncut Maliha gameplay';
-        event.target.mute();
-        ready = true;
-        motion.hidden = false;
-        sound.hidden = false;
-        seek.disabled = false;
-        syncHero();
-      },
-      onStateChange({ data }) {
-        if (data === YT.PlayerState.PLAYING) {
-          filmWindow.classList.add('playing');
-          showMotionState(true);
-        } else if (data === YT.PlayerState.PAUSED || data === YT.PlayerState.ENDED) {
-          showMotionState(false);
-        }
-      },
-      onAutoplayBlocked() { showMotionState(false); },
-      onError() {
-        ready = false;
-        filmWindow.classList.remove('playing');
-        motion.hidden = true;
-        sound.hidden = true;
-        seek.disabled = true;
-      }
-    }
-  });
-};
-const api = document.createElement('script');
-api.src = 'https://www.youtube.com/iframe_api';
-api.async = true;
-document.head.append(api);
+function playing() {
+  if (!shouldPlay()) {
+    syncHero();
+    return;
+  }
+  filmWindow.classList.add('playing');
+  showMotionState(true);
+}
 
+function enableControls() {
+  sound.hidden = false;
+  seek.disabled = false;
+}
+
+function playBlocked() {
+  wantsPlayback = false;
+  showMotionState(false);
+}
+
+function syncHero() {
+  if (!started && shouldPlay()) {
+    started = true;
+    loadOriginal();
+    return;
+  }
+  if (usingYouTube) {
+    if (youtubeReady) {
+      if (shouldPlay()) youtube.playVideo();
+      else youtube.pauseVideo();
+    }
+  } else if (shouldPlay() && film.readyState >= HTMLMediaElement.HAVE_METADATA) {
+    film.play().catch(error => {
+      if (error.name === 'NotAllowedError') playBlocked();
+    });
+  } else if (!shouldPlay()) {
+    film.pause();
+  }
+}
+
+function loadScript(src, onload, onerror) {
+  const script = document.createElement('script');
+  script.src = src;
+  script.onload = onload;
+  script.onerror = onerror;
+  document.head.append(script);
+}
+
+function loadOriginal() {
+  if (film.canPlayType('application/vnd.apple.mpegurl')) {
+    film.src = original;
+    film.load();
+    return;
+  }
+  loadScript('assets/vendor/hls.light.min.js', () => {
+    if (!window.Hls?.isSupported()) {
+      loadYouTube();
+      return;
+    }
+    hls = new Hls({ maxBufferLength: 12, backBufferLength: 8 });
+    hls.on(Hls.Events.ERROR, (_, error) => { if (error.fatal) loadYouTube(); });
+    hls.loadSource(original);
+    hls.attachMedia(film);
+  }, loadYouTube);
+}
+
+function noVideo() {
+  youtubeReady = false;
+  filmWindow.classList.remove('playing');
+  motion.hidden = true;
+  sound.hidden = true;
+  seek.disabled = true;
+}
+
+function loadYouTube() {
+  if (usingYouTube) return;
+  usingYouTube = true;
+  resumeAt = Math.floor(film.currentTime || 0);
+  const muted = film.muted;
+  hls?.destroy();
+  film.pause();
+  film.removeAttribute('src');
+  film.load();
+  film.remove();
+  filmWindow.classList.remove('playing');
+  seek.disabled = true;
+  sound.hidden = true;
+  window.onYouTubeIframeAPIReady = () => {
+    const mount = document.createElement('div');
+    filmWindow.append(mount);
+    youtube = new YT.Player(mount, {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: 'uRyqKB-9WV8',
+      width: filmWindow.clientWidth,
+      height: filmWindow.clientHeight,
+      playerVars: { controls: 0, playsinline: 1, disablekb: 1, loop: 1, playlist: 'uRyqKB-9WV8', origin: location.origin, rel: 0, start: resumeAt },
+      events: {
+        onReady() {
+          youtubeReady = true;
+          const iframe = youtube.getIframe();
+          iframe.tabIndex = -1;
+          iframe.title = 'Dune Bash — 10 minutes of uncut Maliha gameplay';
+          if (muted) youtube.mute();
+          enableControls();
+          syncHero();
+        },
+        onStateChange({ data }) {
+          if (data === YT.PlayerState.PLAYING) playing();
+          else if (data === YT.PlayerState.PAUSED || data === YT.PlayerState.ENDED) showMotionState(false);
+        },
+        onAutoplayBlocked: playBlocked,
+        onError: noVideo
+      }
+    });
+  };
+  loadScript('https://www.youtube.com/iframe_api', null, noVideo);
+}
+
+film.addEventListener('loadedmetadata', () => {
+  if (usingYouTube) return;
+  enableControls();
+  syncHero();
+});
+film.addEventListener('playing', playing);
+film.addEventListener('pause', () => { if (!usingYouTube) showMotionState(false); });
+film.addEventListener('error', loadYouTube);
 motion.addEventListener('click', () => {
-  wantsPlayback = heroPlayer.getPlayerState() !== YT.PlayerState.PLAYING;
+  wantsPlayback = !started || (usingYouTube && youtubeReady
+    ? youtube.getPlayerState() !== YT.PlayerState.PLAYING : film.paused);
   syncHero();
 });
 sound.addEventListener('click', () => {
-  const turningOn = heroPlayer.isMuted();
+  const turningOn = usingYouTube ? youtube.isMuted() : film.muted;
+  if (usingYouTube) {
+    if (turningOn) youtube.unMute();
+    else youtube.mute();
+  } else film.muted = !turningOn;
   if (turningOn) {
-    heroPlayer.unMute();
     wantsPlayback = true;
     syncHero();
-  } else heroPlayer.mute();
+  }
   sound.textContent = turningOn ? 'Sound on' : 'Sound off';
   sound.setAttribute('aria-pressed', String(turningOn));
 });
@@ -94,6 +184,7 @@ reduceMotion.addEventListener('change', () => {
     syncHero();
   }
 });
+
 function showTime(seconds) {
   timecode.textContent = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
 }
@@ -102,15 +193,16 @@ seek.addEventListener('input', () => {
   showTime(Number(seek.value));
 });
 seek.addEventListener('change', () => {
-  if (ready) heroPlayer.seekTo(Number(seek.value), true);
+  if (youtubeReady) youtube.seekTo(Number(seek.value), true);
+  else if (!usingYouTube) film.currentTime = Number(seek.value);
   scrubbing = false;
 });
 seek.addEventListener('pointercancel', () => { scrubbing = false; });
 setInterval(() => {
-  if (!ready || !inView || document.hidden || scrubbing) return;
-  const seconds = Math.floor(heroPlayer.getCurrentTime() || 0);
-  const duration = Math.floor(heroPlayer.getDuration() || 0);
-  if (duration) seek.max = duration;
+  if (seek.disabled || !inView || document.hidden || scrubbing) return;
+  const seconds = Math.floor((youtubeReady ? youtube.getCurrentTime() : film.currentTime) || 0);
+  const duration = Math.floor(youtubeReady ? youtube.getDuration() : film.duration);
+  if (duration > 0 && Number.isFinite(duration)) seek.max = duration;
   seek.value = seconds;
   showTime(seconds);
 }, 1000);
