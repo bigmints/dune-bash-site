@@ -139,7 +139,7 @@ async function showTrail(index) {
   selected = (index + trails.length) % trails.length;
   const revision = ++sceneRevision;
   const [name, arabic, tip, alt] = trails[selected];
-  const sources = ['trail-', 'night-'].map(prefix => 'assets/' + prefix + selected + '.webp');
+  const sources = ['day-', 'night-'].map(prefix => 'assets/art/trails/' + prefix + selected + '.webp');
   trailButtons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === selected)));
   await Promise.all(sources.map(src => {
     const img = new Image();
@@ -175,7 +175,7 @@ let angleAtStart = 4;
 let dragStart = null;
 const warmed = new Set();
 function frameUrl(model, frame) {
-  return 'assets/showroom/' + model + '-' + String(frame).padStart(2, '0') + '.webp';
+  return 'assets/art/garage/' + model + '-' + String(frame).padStart(2, '0') + '.webp';
 }
 function warmRig() {
   if (warmed.has(currentRig)) return;
@@ -198,14 +198,13 @@ function chooseRig(model) {
   document.querySelector('#rig-description').textContent = description;
   document.querySelector('#rig-engine').textContent = cylinders + ' cylinders';
   document.querySelector('#rig-price').textContent = cost + ' convoy points';
-  rigImage.alt = name + ' in the Dune Bash showroom';
+  rigImage.alt = name + ' in the Dune Bash vehicle art series';
   const words = name.split(' ').map(word => {
     const span = document.createElement('span');
     span.textContent = word;
     return span;
   });
   featureTitle.replaceChildren(words[0], document.createElement('br'), words[1]);
-  featureImage.dataset.model = model;
   featureImage.src = frameUrl(model, 4);
   setAngle(4);
   if (!reduceMotion.matches) featureImage.animate([{opacity:.35},{opacity:1}],{duration:280});
