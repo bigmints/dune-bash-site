@@ -138,7 +138,16 @@ h1 { font-size: clamp(66px, min(7.4vw, 11svh), 132px); line-height: .94; letter-
 .app-mark img { border-radius: 13px; }
 .app-mark .eyeline span { color: #d7bc8b; }
 .release h2 em { font-style: normal; color: #e4d4b1; }
-.release-text > p { line-height: 1.4; margin: 17px 0 23px; }
+.store-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
+.store-option { display: grid; align-content: center; gap: 4px; min-height: 58px; padding: 10px 15px; border: 1px solid #ffffff50; border-radius: 14px; background: #20231ffa; color: #fffaf0; }
+.store-option small { font-size: .77rem; }
+.store-option.available { background: #f7b751; color: #211b10; border-color: #f7b751; }
+.store-option:hover strong { text-decoration: underline; }
+.release .copy-link { min-height: 44px; padding: 8px 0; background: transparent; color: white; text-shadow: 0 1px 4px #222; }
+@media (max-width: 550px) {
+  .store-options { display: grid; max-width: 320px; }
+  .store-option { display: flex; justify-content: space-between; align-items: center; }
+}
 .copy-status { display: block; margin-top: 10px; overflow-wrap: anywhere; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 28px var(--edge); background: #1e241e; color: #f2f3e9; }
 footer img { width: 125px; height: auto; }
